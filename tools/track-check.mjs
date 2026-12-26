@@ -1,0 +1,4 @@
+import { TRACKS, buildTrack } from "../src/track/tracks.ts";
+for (const d of TRACKS) { const t = buildTrack(d.id), m = t.main; let time = 0, mn = 999, self = 1e9, sl = 0; for (let i = 0; i < m.n; i++) { const v = Math.min(80, t.line.v[i]); time += m.step / v; mn = Math.min(mn, v); sl = Math.max(sl, Math.abs(m.ty[i])); for (let j = i + 40; j < m.n - 40 + Math.min(0, i - 40); j += 3) self = Math.min(self, Math.hypot(m.x[i] - m.x[j], m.z[i] - m.z[j])); }
+  let kmax = 0; for (const k of m.k) kmax = Math.max(kmax, Math.abs(k)); const gain = ((t.sOut - t.sIn) * m.step).toFixed(0);
+  console.log(d.id, "len", m.len | 0, "ideal lap", time.toFixed(1), "slowest", mn.toFixed(0), "min radius", (1 / kmax).toFixed(0), "closest", self.toFixed(0), "slope", sl.toFixed(2), "| short", t.short.len | 0, "replaces", gain); }

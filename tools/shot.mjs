@@ -1,0 +1,4 @@
+// node tools/shot.mjs <out> <url> [w] [h]
+import { createRequire } from "node:module"; const { chromium } = createRequire("" + process.cwd() + "/x.js")("playwright");
+const [out, url, w = 1500, h = 840] = process.argv.slice(2), b = await chromium.launch({ channel: "chrome", args: ["--use-angle=d3d11", "--ignore-gpu-blocklist", "--enable-gpu"] }), p = await b.newPage({ viewport: { width: +w, height: +h } }); p.on("console", (m) => ["error", "warning"].includes(m.type()) && console.log(m.type(), m.text().slice(0, 900))); p.on("pageerror", (e) => console.log("PAGE", e.message, (e.stack || "").split("\n")[1]));
+await p.goto(url); await p.waitForFunction("window.ok", null, { timeout: 40000 }).catch((e) => console.log("timeout")); await p.screenshot({ path: out, type: "jpeg", quality: 88 }); await b.close();

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <title>SLIPLIGHT: 3D Racing in the Browser</title>
+    <meta name="description" content="A fast 3D arcade racer that runs in the browser. Six cars, four tracks in both directions, drifting, nitro, a 12 event career, ghost laps and split screen. Works offline, no ads." />
+    <meta name="theme-color" content="#07080a" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon-180.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="canonical" href="https://sliplight-racing.vercel.app/" />
+    <meta property="og:title" content="SLIPLIGHT: 3D Racing in the Browser" />
+    <meta property="og:description" content="Six cars, four tracks, drifting, nitro, career, split screen. Free, offline, no ads." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://sliplight-racing.vercel.app/" />
+    <meta property="og:image" content="https://sliplight-racing.vercel.app/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  </head>
+  <body>
+    <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+      <defs>
+        <linearGradient id="st" x1="0" x2="1"><stop offset="0" stop-color="#ff4b2b" /><stop offset="1" stop-color="#ff4b2b" stop-opacity="0" /></linearGradient>
+        <symbol id="lg" viewBox="0 0 520 74">
+          <g transform="translate(18 8) skewX(-14)" fill="none" stroke="currentColor" stroke-width="13">
+            <path d="M42 6.5H10.5a4 4 0 0 0-4 4V24a4 4 0 0 0 4 4H30a4 4 0 0 1 4 4v13.5a4 4 0 0 1-4 4H-2" />
+            <path d="M58.5 0v49.5H92M106.5 0v56M130.5 56V6.5H155a4 4 0 0 1 4 4V29.5a4 4 0 0 1-4 4h-24.5M184.5 0v49.5H218M232.5 0v56" />
+            <path d="M296 6.5h-29.5a4 4 0 0 0-4 4v35a4 4 0 0 0 4 4h26V29H276M316.5 0v56M344.5 0v56M316.5 28h28M386 13v43" />
+            <path d="M360 6.5h52" /><path d="M412 0h108l-6 13H412z" fill="url(#st)" stroke="none" />
+          </g>
+        </symbol>
+      </defs>
+    </svg>
+    <canvas id="game" aria-label="SLIPLIGHT race view"></canvas>
+    <div id="hud" hidden></div>
+    <main id="ui" class="scr"></main>
+    <div id="load" hidden role="status"><div class="bg"></div><div class="tm"></div><div class="tx"><span class="tp"></span><b class="tn"></b><p class="tb"></p><div class="bar"><i></i></div><span class="st"></span></div></div>
+    <div id="boot"><svg viewBox="0 0 520 74" role="img" aria-label="SLIPLIGHT"><use href="#lg" /></svg><div class="bar"><i></i></div><p id="bootm">Starting the engine</p></div>
+    <div id="rot" role="alert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="2" /><path d="M17.5 12h.01" /></svg><b>Turn your phone</b><p>SLIPLIGHT is played sideways.</p></div>
+    <div id="toasts" role="status" aria-live="polite"></div>
+    <dialog id="dlg"></dialog>
+    <noscript>SLIPLIGHT needs JavaScript to run.</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

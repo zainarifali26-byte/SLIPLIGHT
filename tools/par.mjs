@@ -1,0 +1,3 @@
+import { Race } from "../src/sim/race.ts"; // par lap (seconds) of a solo Pro driver in the first car
+const out = {}; for (const t of ["neon", "ridge", "mesa", "azure"]) for (const rev of [false, true]) { const R = new Race({ track: t, reverse: rev, mode: "race", laps: 3, level: 1, rivals: 0, auto: true, players: [{ car: "pico", name: "P" }] }); let s = 0, air = 0; while (R.state !== "over" && !R.finish[0] && s++ < 60 * 400) { R.step(1 / 60); air = Math.max(air, R.cars[0].airT); } out[t + (rev ? "R" : "")] = [+R.best[0].toFixed(1), +air.toFixed(2), R.cars[0].resets]; }
+console.log(JSON.stringify(out));

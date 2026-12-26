@@ -1,0 +1,2 @@
+// runs inside the page: drives with an AI driver standing in for the player so every rule can be finished quickly
+window.sim = (sec) => { const R = G.race, { step } = Object.getPrototypeOf(G); for (let i = 0; i < sec * 60 && !R.cars[0].done; i++) step.call(G); return { t: +R.t.toFixed(1), done: R.cars[0].done, laps: R.times[0].length, score: R.score[0], best: R.best[0], out: R.out.filter(Boolean).length }; };
