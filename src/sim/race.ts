@@ -1,6 +1,6 @@
 import { clamp, damp, mod, rng } from "../core/math.ts";
 import { buildTrack, type Track } from "../track/tracks.ts";
-import { Car, CARS, collide, noInput, type Assist, type Input, type Tune } from "./car.ts";
+import { Car, BASE, CARS, collide, noInput, type Assist, type Input, type Tune } from "./car.ts";
 import { Driver, LEVELS, MINDS } from "./ai.ts";
 
 export type Mode = "race" | "trial" | "drift" | "knockout";
@@ -15,7 +15,7 @@ export class Race {
     this.opt = o; this.track = buildTrack(o.track, o.reverse); this.laps = o.mode === "trial" ? 999 : o.mode === "drift" ? 999 : (o.laps ?? this.track.def.laps); const r = rng(o.seed ?? 1), P = o.players.length, n = P + o.rivals, solo = o.mode === "trial" || o.mode === "drift";
     this.driftLeft = o.driftTime ?? 90; const base = CARS.find((c) => c.id === o.players[0].car);
     for (let i = 0; i < n; i++) {
-      const me = i < P ? o.players[i] : null; let spec = me ? CARS.find((c) => c.id === me.car) : CARS[Math.floor(r() * CARS.length)];
+      const me = i < P ? o.players[i] : null; let spec = me ? CARS.find((c) => c.id === me.car) : BASE[Math.floor(r() * BASE.length)];
       // rivals drive different cars, but never one that is far quicker or slower than yours
       if (!me) spec = { ...spec, top: base.top + (spec.top - base.top) * 0.16, acc: base.acc + (spec.acc - base.acc) * 0.3, grip: base.grip + (spec.grip - base.grip) * 0.25 };
       const tn = o.players[0].tune, car = new Car(spec, this.track, me?.tune ?? (tn ? { engine: tn.engine * 0.8, tyres: tn.tyres * 0.8, nitro: tn.nitro * 0.8 } : undefined)); car.id = i; car.human = !!me && !o.auto; car.name = me ? me.name : RIVALS[(i - P) % RIVALS.length][0]; car.color = me?.color ?? i; car.infinite = !!me?.infinite; car.topMul = me?.topMul ?? 1; if (!me) car.topMul = LEVELS[o.level].top;

@@ -2,7 +2,7 @@ import { approach, clamp, damp, lerp, mod, wrapPi } from "../core/math.ts";
 import type { Track } from "../track/tracks.ts";
 import type { Path } from "../track/path.ts";
 
-export interface Spec { id: string; name: string; kind: string; price: number; top: number; acc: number; grip: number; drift: number; nitro: number; mass: number; gears: number; blurb: string; electric?: boolean }
+export interface Spec { id: string; name: string; kind: string; price: number; top: number; acc: number; grip: number; drift: number; nitro: number; mass: number; gears: number; blurb: string; electric?: boolean; usd?: number }
 export const CARS: Spec[] = [
   { id: "pico", name: "Pico GT", kind: "Street", price: 0, top: 63, acc: 15.5, grip: 26, drift: 1.0, nitro: 1.0, mass: 1.05, gears: 5, blurb: "Small, loud and honest. Forgives almost everything." },
   { id: "corsair", name: "Corsair 9", kind: "Rally", price: 9000, top: 65, acc: 17.5, grip: 27, drift: 1.18, nitro: 1.0, mass: 1.15, gears: 6, blurb: "Four driven wheels and a tall wing. Barely notices gravel." },
@@ -10,7 +10,14 @@ export const CARS: Spec[] = [
   { id: "vireo", name: "Vireo S", kind: "Sport", price: 28000, top: 70.5, acc: 18, grip: 29.5, drift: 1.05, nitro: 1.05, mass: 1.1, gears: 7, blurb: "Long nose, quick hands. The one that makes corners easy." },
   { id: "halide", name: "Halide E", kind: "Electric", price: 45000, top: 71, acc: 23, grip: 28.5, drift: 0.95, nitro: 1.35, mass: 1.4, gears: 1, electric: true, blurb: "No gears, no waiting. Leaves every corner first." },
   { id: "seraph", name: "Seraph V12", kind: "Super", price: 78000, top: 77, acc: 21, grip: 31, drift: 1.0, nitro: 1.15, mass: 1.2, gears: 7, blurb: "Low, wide and very expensive to scratch." },
+  { id: "kite", name: "Kite R", kind: "Track toy", price: 0, usd: 1, top: 67.5, acc: 21, grip: 31, drift: 1.12, nitro: 1.05, mass: 0.88, gears: 6, blurb: "Weighs almost nothing and turns before you ask it to." },
+  { id: "oryx", name: "Oryx 62", kind: "Classic", price: 0, usd: 2, top: 71.5, acc: 19, grip: 27, drift: 1.28, nitro: 1.1, mass: 1.12, gears: 5, blurb: "A long bonnet, a round tail and wire wheels. Made for slow, wide slides." },
+  { id: "marram", name: "Marram 4x", kind: "Off-road", price: 0, usd: 2, top: 66.5, acc: 20, grip: 28, drift: 1.2, nitro: 1.2, mass: 1.55, gears: 6, blurb: "Big tyres, tall seats and a row of lamps on the roof. Kerbs are a suggestion." },
+  { id: "nocturne", name: "Nocturne GT", kind: "Grand tourer", price: 0, usd: 5, top: 75, acc: 20.5, grip: 29.5, drift: 1.08, nitro: 1.2, mass: 1.4, gears: 8, blurb: "Quiet, heavy and quick. Crosses a country before breakfast." },
+  { id: "aphelion", name: "Aphelion", kind: "Hypercar", price: 0, usd: 5, top: 77.5, acc: 22.5, grip: 31, drift: 1.05, nitro: 1.25, mass: 1.15, gears: 7, blurb: "Shaped by air, with a ring of light for a tail." },
+  { id: "perigee", name: "Perigee LM", kind: "Prototype", price: 0, usd: 10, top: 78, acc: 23, grip: 32.5, drift: 0.98, nitro: 1.3, mass: 0.98, gears: 7, blurb: "A long-distance racer with high wings over the wheels and a fin down its back." },
 ];
+export const BASE = CARS.filter((c) => !c.usd);
 export interface Input { steer: number; gas: number; brake: number; hand: boolean; nitro: boolean }
 export const noInput = (): Input => ({ steer: 0, gas: 0, brake: 0, hand: false, nitro: false });
 export interface Tune { engine: number; tyres: number; nitro: number }

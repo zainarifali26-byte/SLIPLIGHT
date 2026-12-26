@@ -11,6 +11,7 @@ import { Driver, MINDS } from "./sim/ai.ts";
 import { Actor } from "./view/actor.ts";
 import { CamRig, CAMS } from "./view/cams.ts";
 import { beamPower, Fx } from "./view/fx.ts";
+import { owns } from "./core/store.ts";
 import { ItemsView } from "./view/items.ts";
 import { Gfx, QUALITY, type Level, type View } from "./view/gfx.ts";
 import { time } from "./view/kit.ts";
@@ -43,7 +44,7 @@ export class Game {
     await step(0.2, "Building " + this.race.track.def.name);
     if (this.worldKey !== key) { if (this.world) { this.world.group.removeFromParent(); this.world.dispose(); } this.world = buildWorld(this.race.track, this.gfx.r, Q); this.worldKey = key; } const W = this.world, m = W.mood; this.scene.add(W.group); this.scene.environment = W.env; this.scene.environmentIntensity = m.env; this.scene.fog = new THREE.FogExp2(m.fog, m.fogD); this.gfx.reflU = W.mood.head === 1 && Q.reflect ? W.road : null; W.road.uReflOn.value = 0; W.sun.castShadow = Q.shadow > 0 && m.head < 0.9; if (Q.shadow) { W.sun.shadow.mapSize.setScalar(Q.shadow); Object.assign(W.sun.shadow.camera, { left: -62, right: 62, top: 62, bottom: -62, near: 1, far: 420 }); W.sun.shadow.normalBias = Q.shadow > 2000 ? 0.1 : 0.19; W.sun.shadow.bias = -0.0008; W.sun.shadow.camera.updateProjectionMatrix(); } beamPower.value = m.head;
     await step(0.62, "Warming the tyres"); this.fx = new Fx(!!this.race.track.def.wet); this.fx.amount = Q.detail; this.scene.add(this.fx.group); if (this.race.items.length) { this.items = new ItemsView(this.race, m.head > 0.9); this.scene.add(this.items.group); }
-    for (const c of this.race.cars) { const human = c.id < P, look = c.id === 0 ? (cfg.car && !save.owned.includes(cfg.car) ? baseLook(base) : this.look(base)) : human ? { ...this.look(base), paint: this.look(base).paint === "#1d4ed8" ? "#f5f5f0" : "#1d4ed8", plate: "P2" } : this.rivalLook(c.id - P, c.spec.id); const a = new Actor(c, look, m, human); this.actors.push(a); this.scene.add(a.v.root); if (c.id % 2) await wait(); }
+    for (const c of this.race.cars) { const human = c.id < P, look = c.id === 0 ? (cfg.car && !owns(cfg.car) ? baseLook(base) : this.look(base)) : human ? { ...this.look(base), paint: this.look(base).paint === "#1d4ed8" ? "#f5f5f0" : "#1d4ed8", plate: "P2" } : this.rivalLook(c.id - P, c.spec.id); const a = new Actor(c, look, m, human); this.actors.push(a); this.scene.add(a.v.root); if (c.id % 2) await wait(); }
     this.setGhost(); this.rec = this.race.cars.map(() => new Float32Array(6 * 20 * 420)); this.recN = 0; this.tick = 0; this.ghostRec = []; this.ghostT = 0; this.coinsRun = { drift: 0, pass: 0, lap: 0 }; this.seen.clear(); this.result = null; this.maxV = 0; this.endT = 0; this.scale = 1; this.t = 0; this.acc = 0; this.rigs.forEach((r) => { r.cut(); r.kind = "intro"; r.t = 0; r.mode = save.set.cam; r.calm = save.set.calm; r.shake = 0; });
     await step(0.82, "Switching on the lights"); this.frame(STEP, true); try { await this.gfx.r.compileAsync(this.scene, this.rigs[0].cam); } catch { /* compiles on first draw instead */ } this.draw(STEP); await step(1, "Ready"); this.draw(STEP);
     this.state = "intro"; this.tutStep = cfg.tut ? 0 : -1; this.tutT = 0; setPlaying(true); this.ui.raceUi(); sound.level = cfg.tut ? 0 : 1; if (cfg.tut || this.onlyAI) this.go();

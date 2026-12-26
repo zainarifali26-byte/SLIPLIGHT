@@ -8,8 +8,8 @@ function offline(): Plugin {
 self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x.startsWith("sliplight-") && x !== CACHE).map((x) => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", (e) => { const r = e.request; if (r.method !== "GET" || new URL(r.url).origin !== location.origin) return;
-  if (r.mode === "navigate") return e.respondWith(fetch(r).then((s) => { if (s.ok) { const c = s.clone(); caches.open(CACHE).then((x) => x.put("/", c)); } return s; }).catch(() => caches.match("/")));
-  e.respondWith(caches.match(r).then((h) => h || fetch(r))); });` });
+  if (r.mode === "navigate") return e.respondWith(fetch(r).then((s) => { if (s.ok) { const c = s.clone(); caches.open(CACHE).then((x) => x.put("/", c)); } return s; }).catch(() => caches.match("/", { ignoreVary: true })));
+  e.respondWith(caches.match(r, { ignoreVary: true }).then((h) => h || fetch(r))); });` });
   } };
 }
 export default defineConfig(({ mode }) => ({ base: mode === "itch" ? "./" : "/", plugins: mode === "production" ? [offline()] : [], server: { port: 5231 }, build: { target: "es2022", assetsInlineLimit: 0, chunkSizeWarningLimit: 1200, outDir: mode === "itch" ? "dist-itch" : "dist" } }));

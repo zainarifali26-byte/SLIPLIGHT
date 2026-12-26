@@ -29,5 +29,5 @@ export class Actor {
     if (c.boosting && Math.random() < dt * 40) { const f = this.flames[Math.floor(Math.random() * this.flames.length)].position; fx.hot.add(this.x + k * f.x + s * (f.z - 0.6), this.y + f.y, this.z - s * f.x + k * (f.z - 0.6), c.vx * 0.55 + (Math.random() - 0.5) * 3, Math.random() * 1.5, c.vz * 0.55 + (Math.random() - 0.5) * 3, 0.04, 0.3, 3, 4, 9, 1, 0.5, 1, 0); }
     if (c.hit > 0.24 && c.hitSide) { const lx = -c.hitSide * D.W; fx.sparks(this.x + k * lx, this.y + 0.5, this.z - s * lx, c.vx, c.vz, c.hit > 0.5 ? 5 : 2); }
   }
-  dispose() { this.v.dispose(); this.v.root.removeFromParent(); }
+  dispose() { this.v.root.traverse((o: any) => /Plane|Cylinder/.test(o.geometry?.type) && o.geometry.dispose()); this.v.dispose(); this.v.root.removeFromParent(); }
 }
