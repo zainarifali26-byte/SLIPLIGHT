@@ -3,3 +3,4 @@ dist*
 tools/out
 .vercel
 .env*
+itch-upload
