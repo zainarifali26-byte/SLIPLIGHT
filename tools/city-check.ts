@@ -1,0 +1,6 @@
+import { City } from "../src/sim/city.ts";
+const t0 = performance.now(), c = new City(); console.log("ms", Math.round(performance.now() - t0), "boxes", c.boxes.length, "ramps", c.ramps.length, "trees", c.trees.length, "palms", c.palms.length, "lamps", c.lamps.length, "tokens", c.tokens.length, "trail", c.trail.length);
+const g = { y: 0, gx: 0, gz: 0, kind: 0 }; for (const s of c.spots) { c.ground(s.x, s.z, s.y ?? 0, g); const p = { x: s.x, z: s.z }, h = c.push(p, g.y, 1.2); console.log(s.id, g.y.toFixed(2), "kind", g.kind, h ? "IN WALL" : "free"); }
+let bad = 0; for (const [x, y, z] of c.tokens) { c.ground(x, z, y, g); const p = { x, z }; if (c.push(p, y - 1, 0.5) || y - g.y > 14 || g.kind === 4 || y < g.y) { bad++; console.log("token?", x, y.toFixed(1), z, "ground", g.y.toFixed(1), g.kind); } } console.log("bad tokens", bad);
+let mx = 0; for (let i = 1; i < c.trail.length; i++) { const a = c.trail[i - 1], b = c.trail[i], s = Math.abs(c.land(b[0], b[1]) - c.land(a[0], a[1])) / (Math.hypot(b[0] - a[0], b[1] - a[1]) || 1); mx = Math.max(mx, s); } console.log("steepest hill road", mx.toFixed(2));
+const n = 40000, t1 = performance.now(); for (let i = 0; i < n; i++) c.ground(Math.random() * 1100 - 550, Math.random() * 1600 - 850, 0, g); console.log("ground us", (((performance.now() - t1) * 1000) / n).toFixed(2));

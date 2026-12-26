@@ -22,7 +22,7 @@ export class Car {
   spec: Spec; tune: Tune; track: Track; path: Path; onShort = false; name = ""; human = false; id = 0; color = 0;
   x = 0; y = 0; z = 0; h = 0; vx = 0; vz = 0; vy = 0; air = false; airT = 0; u = 0; lat = 0; steer = 0; yaw = 0;
   drift = 0; beta = 0; driftT = 0; driftScore = 0; driftOut = 0; nitro = 0.35; boosting = false; slip = 0; off = false; rough = false; rpm = 0.2; gear = 1; shift = 0;
-  s = 0; prog = 0; hit = 0; hitSide = 0; land = 0; stuck = 0; ax = 0; ay = 0; braking = false; handicap = 1; infinite = false; ghost = false; done = false; topMul = 1; resets = 0; roll = 0; pitch = 0; clean = true; loose = 0; hidden_ = false; done_ = false;
+  s = 0; prog = 0; hit = 0; hitSide = 0; land = 0; stuck = 0; ax = 0; ay = 0; braking = false; handicap = 1; infinite = false; ghost = false; done = false; topMul = 1; resets = 0; roll = 0; pitch = 0; clean = true; loose = 0; hidden_ = false; done_ = false; surge = 0;
   // previous state, used to draw between two physics steps
   px = 0; py = 0; pz = 0; ph = 0;
   constructor(spec: Spec, track: Track, tune: Tune = { engine: 0, tyres: 0, nitro: 0 }) { this.spec = spec; this.track = track; this.path = track.main; this.tune = tune; }
@@ -49,11 +49,11 @@ export class Car {
     // engine, nitro, slipstream
     this.boosting = inp.nitro && this.nitro > 0.01 && gas >= 0 && vf > 4 && !this.done; if (this.boosting && !this.infinite) this.nitro = Math.max(0, this.nitro - dt / (2.7 * sp.nitro * (1 + this.tune.nitro * 0.1)));
     if (this.infinite) this.nitro = 1;
-    let top = this.top * this.handicap * (1 + 0.045 * this.slip) * (this.boosting ? 1.17 : 1); if (this.off) top *= 1 - 0.46 * rally; if (this.rough) top *= lerp(T.def.rough, 1, rally === 1 ? 0 : 0.35);
+    let top = this.top * this.handicap * (1 + 0.045 * this.slip) * (this.boosting ? 1.17 : 1) * (this.surge > 0 ? 1.12 : 1); this.surge = Math.max(0, this.surge - dt); if (this.off) top *= 1 - 0.46 * rally; if (this.rough) top *= lerp(T.def.rough, 1, rally === 1 ? 0 : 0.35);
     this.braking = brake > 0.05 && vf > 1;
     if (!this.air) {
-      let a = 0; const acc = sp.acc * (1 + this.tune.engine * 0.03) + (this.boosting ? 15 : 0);
-      if (vf < top) a += (this.boosting ? Math.max(gas, 1) : gas) * acc * (1 - Math.pow(Math.max(0, vf) / top, 2.1)) * (this.shift > 0 ? 0.45 : 1); else a -= (vf - top) * (this.off || this.rough ? 1.5 : 0.7);
+      let a = 0; const acc = sp.acc * (1 + this.tune.engine * 0.03) + (this.boosting ? 15 : 0) + (this.surge > 0 ? 24 : 0);
+      if (vf < top) a += (this.boosting || this.surge > 0 ? Math.max(gas, 1) : gas) * acc * (1 - Math.pow(Math.max(0, vf) / top, 2.1)) * (this.shift > 0 ? 0.45 : 1); else a -= (vf - top) * (this.off || this.rough ? 1.5 : 0.7);
       a -= vf * 0.012 + (gas < 0.05 ? Math.sign(vf) * Math.min(Math.abs(vf) * 2, 3.2) : 0);
       if (brake > 0) a -= vf > 0.6 ? brake * 33 * (1 - loose * 0.5) : vf > -13 ? brake * 11 : 0;
       if (inp.hand && !this.drift && vf > 1) a -= 9; a -= G * 0.42 * clamp(this.path.val(this.path.ty, this.u) * (fx * this.path.val(this.path.tx, this.u) + fz * this.path.val(this.path.tz, this.u)), -0.3, 0.3);
